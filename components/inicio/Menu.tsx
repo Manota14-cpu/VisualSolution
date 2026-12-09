@@ -6,8 +6,9 @@ import { pausarScroll } from "@/components/inicio/Motor";
 
 /* El menú a pantalla completa: una plancha oscura con las secciones a
    escala de cartel. Escape lo cierra, el scroll queda quieto mientras
-   está abierto y cada enlace lo cierra antes de viajar. */
-export function Menu() {
+   está abierto y cada enlace lo cierra antes de viajar. En las páginas
+   interiores `base` es "/": los enlaces vuelven al inicio. */
+export function Menu({ base = "" }: { base?: "" | "/" }) {
   const [abierto, setAbierto] = useState(false);
 
   const cerrar = useCallback(() => setAbierto(false), []);
@@ -40,7 +41,7 @@ export function Menu() {
         <nav aria-label="Secciones">
           <span className="mono">Secciones</span>
           {nav.map((n, i) => (
-            <a key={n.href} href={n.href} onClick={cerrar} style={{ ["--i" as string]: i } as React.CSSProperties}>
+            <a key={n.href} href={`${base}${n.href}`} onClick={cerrar} style={{ ["--i" as string]: i } as React.CSSProperties}>
               <em className="mono">0{i + 1}</em>
               {n.label}
             </a>

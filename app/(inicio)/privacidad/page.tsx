@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Canales, LegalPage, datosDelTitular, type SeccionLegal } from "@/components/site/Legal";
+import { Canales, LegalPage, datosDelTitular, type SeccionLegal } from "@/components/inicio/Legal";
 import { site, siteHost } from "@/lib/content";
 
 /* ============================================================

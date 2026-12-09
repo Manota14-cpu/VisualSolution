@@ -1,21 +1,12 @@
 import Image from "next/image";
-import "./inicio.css";
-import {
-  siMercadopago,
-  siNextdotjs,
-  siReact,
-  siShopify,
-  siThreedotjs,
-  siVercel,
-  siWoocommerce,
-} from "simple-icons";
 import { Circuito, Firma, Marca, Trazado } from "@/components/inicio/Trazos";
 import { Motor } from "@/components/inicio/Motor";
-import { Menu } from "@/components/inicio/Menu";
+import { Barra, Boton, Flecha, PieSitio, WaFlota, herramientas } from "@/components/inicio/Chrome";
 import { Consulta } from "@/components/inicio/Consulta";
 import { Reels } from "@/components/inicio/Reels";
 import { Logo3D } from "@/components/inicio/Logo3D";
-import { capabilities, faqs, legal, paginasLegales, services, site, steps, whatsappUrl, works } from "@/lib/content";
+import { capabilities, faqs, services, site, steps, whatsappUrl, works } from "@/lib/content";
+import { portadaDe } from "@/lib/portadas";
 
 /* ============================================================
    EL INICIO — dirección "Paddock"
@@ -39,26 +30,12 @@ const CODIGOS: Record<string, string> = {
   automatizacion: "AUT",
 };
 
-const herramientas = [siNextdotjs, siReact, siThreedotjs, siShopify, siWoocommerce, siMercadopago, siVercel];
-
 const foto = {
   neweb: "/trabajos/neweb.webp",
   pack: "/trabajos/pack-distribuidora.webp",
   planeta: "/trabajos/recuperar-el-planeta.webp",
   app: "/trabajos/app-visual.webp",
   estudio: "/video/manotacielo-poster.jpg",
-};
-
-/* Portadas del archivo: cada trabajo en su propio color, con la captura
-   asomando en una ventana de navegador (o como pieza impresa, si es un
-   afiche). Un trabajo nuevo sin entrada acá usa la portada base. */
-type Portada = { fondo: string; marco: "web" | "afiche"; clara?: boolean };
-const portadaBase: Portada = { fondo: "linear-gradient(160deg, #1d2030, #0f1117)", marco: "web" };
-const portada: Record<string, Portada> = {
-  neweb: { fondo: "radial-gradient(90% 80% at 78% 20%, rgba(255, 128, 40, .55), transparent 60%), radial-gradient(60% 60% at 10% 100%, rgba(80, 60, 255, .35), transparent 70%), #08080c", marco: "web" },
-  "pack-distribuidora": { fondo: "radial-gradient(80% 90% at 85% 10%, #2f8a5a, transparent 65%), linear-gradient(160deg, #134a30, #0b2a1c)", marco: "web" },
-  "recuperar-el-planeta": { fondo: "linear-gradient(180deg, #7fb2e0 0%, #bcd6ee 55%, #eef3f8 100%)", marco: "web", clara: true },
-  "app-visual": { fondo: "radial-gradient(70% 70% at 30% 20%, #5b72ff, transparent 70%), #2238e0", marco: "afiche" },
 };
 
 /* Fotos propias de cada sección (generadas para el sitio). */
@@ -99,27 +76,6 @@ const collage: Pieza[] = [
   { src: escena.rodaje, cap: "Detrás de cámara", x: 800, y: 950, w: 330, h: 250, sp: -0.07, pos: "50% 55%" },
 ];
 const u = (n: number) => `calc(${n} * var(--u))`;
-
-function Flecha() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" />
-    </svg>
-  );
-}
-
-function Boton({ href, children, externo, className }: { href: string; children: React.ReactNode; externo?: boolean; className?: string }) {
-  return (
-    <a
-      className={`boton ${className ?? ""}`}
-      href={href}
-      {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-    >
-      <span>{children}</span>
-      <Flecha />
-    </a>
-  );
-}
 
 export default function Inicio() {
   const ticker = [...capabilities, ...capabilities];
@@ -167,19 +123,7 @@ export default function Inicio() {
       </div>
 
       {/* ---------------------------------------------------- barra */}
-      <header className="barra" id="barra">
-        <a className="logotipo" href="#top" aria-label={`${site.name}, inicio`}>
-          <span className="fina-s">Visual</span>
-          <span className="fuerte-s">Solution</span>
-        </a>
-        <a className="barra-marca" href="#top" aria-hidden="true" tabIndex={-1}>
-          <Marca />
-        </a>
-        <div className="barra-der">
-          <Boton href="#contacto" className="es-chico">Hablemos</Boton>
-          <Menu />
-        </div>
-      </header>
+      <Barra />
 
       <main id="main">
         {/* ---------------------------------------------------- hero */}
@@ -392,7 +336,7 @@ export default function Inicio() {
           </div>
           <ul className="archivo-grilla">
             {works.map((w, i) => {
-              const pt = portada[w.id] ?? portadaBase;
+              const pt = portadaDe(w.id);
               return (
                 <li key={w.id} className="tarjeta">
                   <a href={`/trabajos/${w.id}`}>
@@ -574,65 +518,8 @@ export default function Inicio() {
       </main>
 
       {/* ---------------------------------------------------- pie */}
-      <footer id="pie" className="pie-sitio" data-tema="oscuro" data-suelo="#EFEBE3">
-        <svg className="pestana" viewBox="0 0 420 38" aria-hidden="true">
-          <path d="M0 38 C 34 38 44 36 64 20 C 84 4 96 0 128 0 H292 C324 0 336 4 356 20 C376 36 386 38 420 38 Z" />
-        </svg>
-        <div className="panel" id="panel">
-          <Trazado id="t7" className="panel-trazo a" />
-          <Trazado id="t8" className="panel-trazo b" />
-          <Firma className="firma-pie" />
-          <h2 className="tw pie-tit">
-            <span className="fuerte">De la </span>
-            <span className="fina">idea,</span>
-            <br />
-            <span className="fuerte">al </span>
-            <span className="fina">lanzamiento.</span>
-          </h2>
-          <div className="pie-arco" id="pieArco" aria-hidden="true">
-            <Image src={escena.lanzamiento} alt="" fill sizes="30vw" style={{ objectPosition: "60% 50%" }} />
-          </div>
-          <nav className="pie-nav pie-a" aria-label="Páginas">
-            <span className="mono">Páginas</span>
-            <a href="#top">Inicio</a>
-            <a href="#servicios">Servicios</a>
-            <a href="#trabajos">Trabajos</a>
-            <a href="#proceso">Proceso</a>
-            <a className="es-azul" href="#contacto">Contacto</a>
-          </nav>
-          <nav className="pie-nav pie-b" aria-label="Redes">
-            <span className="mono">Seguinos</span>
-            <a href={site.instagram.url} target="_blank" rel="noopener noreferrer">Instagram</a>
-            <a href={site.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
-            <a href={site.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>
-            <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          </nav>
-          <div className="pie-marquesina" aria-hidden="true">
-            <div className="pie-mq" id="pieMq">
-              {[...herramientas, ...herramientas].map((h, i) => (
-                <span key={i}>{h.title}</span>
-              ))}
-            </div>
-          </div>
-          <Boton href={whatsappUrl()} externo className="pie-boton">Escribinos</Boton>
-        </div>
-        <div className="pie-legal">
-          <p>© {legal.year} {legal.holder}. {legal.rights}</p>
-          <nav aria-label="Legales">
-            {paginasLegales.map((l) => (
-              <a key={l.href} href={l.href}>{l.label}</a>
-            ))}
-            <a href={legal.consumidor.url} target="_blank" rel="noopener noreferrer">{legal.consumidor.leyenda}</a>
-          </nav>
-          <p>{legal.credit}</p>
-        </div>
-      </footer>
-
-      <a className="wa-flota" id="waFlota" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z" fill="currentColor" />
-        </svg>
-      </a>
+      <PieSitio />
+      <WaFlota />
 
       <Motor />
     </div>

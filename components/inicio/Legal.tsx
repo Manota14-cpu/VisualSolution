@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Mark } from "@/components/brand/Mark";
-import { Eyebrow } from "@/components/site/Eyebrow";
+import { PaginaInterior } from "@/components/inicio/Interior";
+import { Marca } from "@/components/inicio/Trazos";
 import { legal, paginasLegales, site, whatsappUrl } from "@/lib/content";
 
 /* ============================================================
@@ -76,52 +76,55 @@ export function LegalPage({
   secciones: SeccionLegal[];
 }) {
   const otra = paginasLegales.find((p) => p.href !== actual)!;
+  // Las dos voces: la primera palabra afirma, el resto subraya.
+  const [primera, ...resto] = titulo.split(" ");
   return (
-    <main id="main" className="legal">
-      <div className="case-bar">
-        <div className="mx-auto flex w-full max-w-[1100px] items-center justify-between gap-4 px-4 md:px-10">
-          <a className="case-back" href="/">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M10 2 4 8l6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Inicio
-          </a>
-          <a className="inline-flex items-center gap-2" href="/" aria-label={`${site.name}, inicio`}>
-            <Mark className="block h-auto w-[22px] text-azul" />
-            <span className="text-sm font-medium text-azul">
-              Visual <span className="text-azul/80">Solution</span>
-            </span>
-          </a>
-        </div>
-      </div>
-
-      <article className="mx-auto w-full max-w-[1100px] px-4 pb-20 md:px-10">
-        <header className="legal-cabecera">
-          <Eyebrow n="§" className="in">
-            Legal
-          </Eyebrow>
-          <h1 className="display display-lg">{titulo}</h1>
-          <p className="legal-bajada">{bajada}</p>
-          <p className="legal-fecha">Última actualización: {legal.actualizado}</p>
+    <PaginaInterior>
+      <main id="main" className="legal">
+        <header className="legal-cab" data-tema="claro">
+          <nav className="migas mono" aria-label="Ubicación">
+            <a href="/">
+              <span aria-hidden="true">←</span> Inicio
+            </a>
+            <span aria-hidden="true">/</span>
+            <span>Legal</span>
+          </nav>
+          <h1>
+            <span className="fuerte">{primera}</span>
+            <span className="fina">{resto.join(" ")}</span>
+          </h1>
+          <div className="legal-intro">
+            <p className="legal-bajada">{bajada}</p>
+            <p className="mono legal-fecha">Última actualización · {legal.actualizado}</p>
+          </div>
         </header>
 
-        <aside className="legal-resumen superficie" aria-labelledby="resumen-titulo">
-          <h2 id="resumen-titulo">En pocas palabras</h2>
-          <ul>
-            {resumen.map((r) => (
-              <li key={r}>{r}</li>
+        <aside className="legal-resumen aparece" data-tema="oscuro" aria-labelledby="resumen-titulo">
+          <div className="legal-resumen-cab">
+            <span className="emblema"><Marca /></span>
+            <h2 id="resumen-titulo">
+              <span className="fuerte">En pocas</span>
+              <span className="fina">palabras</span>
+            </h2>
+          </div>
+          <ol>
+            {resumen.map((r, i) => (
+              <li key={r}>
+                <span className="mono">{String(i + 1).padStart(2, "0")}</span>
+                {r}
+              </li>
             ))}
-          </ul>
+          </ol>
         </aside>
 
-        <div className="legal-cuerpo">
+        <div className="legal-cuerpo" data-tema="claro">
           <nav className="legal-indice" aria-label="Índice">
-            <p className="label">Índice</p>
+            <p className="mono">Índice</p>
             <ol>
               {secciones.map((s, i) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`}>
-                    <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="mono" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                     {s.titulo}
                   </a>
                 </li>
@@ -133,7 +136,7 @@ export function LegalPage({
             {secciones.map((s, i) => (
               <section key={s.id} id={s.id} aria-labelledby={`${s.id}-t`}>
                 <h2 id={`${s.id}-t`}>
-                  <span className="legal-n" aria-hidden="true">
+                  <span className="legal-n mono" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {s.titulo}
@@ -141,21 +144,21 @@ export function LegalPage({
                 {s.cuerpo}
               </section>
             ))}
+
+            <footer className="legal-pie">
+              <p>
+                También podés leer nuestra <Link href={otra.href}>{otra.label.toLowerCase()}</Link>.
+              </p>
+              <p>
+                <EnlaceConsumidor />
+              </p>
+              <p className="mono">
+                © {legal.year} {legal.holder}. {legal.rights}
+              </p>
+            </footer>
           </div>
         </div>
-
-        <footer className="legal-pie">
-          <p>
-            También podés leer nuestra <Link href={otra.href}>{otra.label.toLowerCase()}</Link>.
-          </p>
-          <p>
-            <EnlaceConsumidor />
-          </p>
-          <p className="label text-azul/75">
-            © {legal.year} {legal.holder}. {legal.rights}.
-          </p>
-        </footer>
-      </article>
-    </main>
+      </main>
+    </PaginaInterior>
   );
 }
