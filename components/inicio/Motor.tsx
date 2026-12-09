@@ -348,7 +348,13 @@ function arrancar(
     gsap.from(".nubes-txt > span", { y: 50, opacity: 0, stagger: 0.12, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#nubes", start: "top 40%", once: true } });
 
     /* archivo: las tarjetas suben */
-    $$("#trabajos .tarjeta").forEach((c) => gsap.from(c, { y: 70, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: c, start: "top 94%", once: true } }));
+    $$("#trabajos .tarjeta").forEach((c) => {
+      const st = { trigger: c, start: "top 94%", once: true };
+      gsap.from(c, { y: 70, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: st });
+      /* la captura entra deslizándose dentro de su portada */
+      const v = c.querySelector(".portada:not(.es-afiche) .ventana");
+      if (v) gsap.from(v, { yPercent: 35, xPercent: 8, duration: 1.4, delay: 0.15, ease: "expo.out", clearProps: "transform", scrollTrigger: st });
+    });
 
     /* servicios: parallax de la foto y fichas que suben */
     $$("#servicios .sp").forEach((el) => {

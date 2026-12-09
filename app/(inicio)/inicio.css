@@ -258,16 +258,60 @@ a.ph:hover img { filter: none; transform: scale(1.03); }
 .archivo-grilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 110px; }
 .archivo-grilla li:nth-child(even) { margin-top: 150px; }
 .tarjeta a { display: block; }
-.tarjeta-img { display: block; position: relative; aspect-ratio: 340 / 240; overflow: hidden; border-radius: 4px; background: #1b1d23; }
-.tarjeta-img img { object-fit: cover; transition: transform 1s var(--ease); }
-.tarjeta a:hover .tarjeta-img img { transform: scale(1.05); }
-.muesca { width: 100%; height: 20px; margin-top: 10px; overflow: visible; }
-.muesca path { fill: none; stroke: rgba(255, 255, 255, .35); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke .3s; }
-.tarjeta a:hover .muesca path { stroke: var(--acento); }
-.tarjeta-pie { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: -14px; padding: 0 2px 0 8px; }
-.tarjeta-pie .mono { color: var(--gris); font-size: 10px; }
-.tarjeta-nom { font-family: var(--f-b); font-weight: 600; font-size: 14px; text-align: right; }
-.tarjeta-nom em { font-style: normal; color: var(--acento); margin-left: 4px; }
+
+/* portada: el color del proyecto, una grilla técnica y la captura asomando */
+.portada {
+  --tp: rgba(255, 255, 255, .78);
+  position: relative; display: block; aspect-ratio: 340 / 250; overflow: hidden; isolation: isolate;
+  border-radius: 8px; background: var(--fondo);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+}
+.portada.es-clara { --tp: rgba(14, 15, 19, .7); box-shadow: inset 0 0 0 1px rgba(14, 15, 19, .06); }
+.portada::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .5;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .07) 1px, transparent 1px);
+  background-size: 28px 28px; background-position: -1px -1px;
+  -webkit-mask-image: linear-gradient(160deg, #000 10%, transparent 75%); mask-image: linear-gradient(160deg, #000 10%, transparent 75%);
+}
+.portada.es-clara::before { background-image: linear-gradient(rgba(14, 15, 19, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(14, 15, 19, .07) 1px, transparent 1px); }
+.portada-n, .portada-tipo { position: absolute; z-index: 2; top: 14px; color: var(--tp); font-size: 9.5px; }
+.portada-n { left: 16px; }
+.portada-tipo { right: 16px; }
+
+.ventana {
+  position: absolute; left: 13%; top: 21%; width: 100%; display: block; overflow: hidden;
+  border-radius: 8px 0 0 0; background: #fff;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .12);
+  transition: transform 1s var(--ease);
+}
+.ventana-barra { display: flex; align-items: center; gap: 4px; height: 18px; padding: 0 9px; background: #f2f1ee; border-bottom: 1px solid rgba(14, 15, 19, .08); }
+.ventana-barra i { width: 5px; height: 5px; border-radius: 50%; background: rgba(14, 15, 19, .18); }
+.ventana-barra b { margin-left: 10px; padding: 2px 10px; border-radius: 99px; background: rgba(14, 15, 19, .06); font-family: var(--f-m); font-weight: 500; font-size: 7.5px; letter-spacing: .08em; text-transform: lowercase; color: rgba(14, 15, 19, .5); }
+.ventana-pantalla { position: relative; display: block; aspect-ratio: 1440 / 900; }
+.ventana-pantalla img { object-fit: cover; }
+.tarjeta a:hover .ventana { transform: translate(-5%, -7%); }
+
+/* afiche: la pieza impresa, inclinada y con sombra */
+.portada.es-afiche .ventana { left: 50%; top: 54%; width: 58%; border-radius: 3px; transform: translate(-50%, -50%) rotate(-5deg); }
+.portada.es-afiche .ventana-pantalla { aspect-ratio: 1; }
+.tarjeta a:hover .portada.es-afiche .ventana { transform: translate(-50%, -52%) rotate(0deg) scale(1.04); }
+
+/* pie: nombre y año en una línea, la categoría abajo y una flecha que aparece */
+.tarjeta-pie {
+  position: relative; display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 12px;
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .16);
+}
+.tarjeta-pie::before { content: ""; position: absolute; top: -1px; left: 0; width: 0; height: 1px; background: var(--acento); transition: width .8s var(--ease); }
+.tarjeta a:hover .tarjeta-pie::before { width: 100%; }
+.tarjeta-nom { font-family: var(--f-d); font-weight: 600; font-size: 17px; letter-spacing: -.035em; text-transform: uppercase; line-height: 1.1; }
+.tarjeta-ano { font-style: normal; font-family: var(--f-d); font-weight: 200; font-size: 17px; color: var(--acento); }
+.tarjeta-tipo { color: var(--gris); font-size: 10px; }
+.tarjeta-ir { justify-self: end; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 4px; background: var(--azul); color: #fff; opacity: 0; transform: translateX(-6px); transition: opacity .4s, transform .5s var(--ease); }
+.tarjeta-ir svg { width: 10px; height: 10px; }
+.tarjeta a:hover .tarjeta-ir, .tarjeta a:focus-visible .tarjeta-ir { opacity: 1; transform: none; }
+
 .archivo-cierre { display: grid; justify-items: center; gap: 22px; margin-top: 150px; text-align: center; }
 .archivo-cierre .emblema { opacity: .6; }
 .cita-c { font-family: var(--f-d); font-weight: 300; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.25; letter-spacing: -.02em; max-width: 520px; }
@@ -538,5 +582,10 @@ a.ph:hover img { filter: none; transform: scale(1.03); }
 
 /* ------------------------------------------------------------ movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
-  .menu, .menu nav a, .boton, .ficha, .tarjeta-img img, .im img { transition: none !important; }
+  .menu, .menu nav a, .boton, .ficha, .ventana, .im img { transition: none !important; }
+}
+
+/* en pantallas táctiles no hay hover: la flecha queda visible */
+@media (hover: none) {
+  .tarjeta-ir { opacity: 1; transform: none; }
 }

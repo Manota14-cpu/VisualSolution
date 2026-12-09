@@ -48,6 +48,18 @@ const foto = {
   estudio: "/video/manotacielo-poster.jpg",
 };
 
+/* Portadas del archivo: cada trabajo en su propio color, con la captura
+   asomando en una ventana de navegador (o como pieza impresa, si es un
+   afiche). Un trabajo nuevo sin entrada acá usa la portada base. */
+type Portada = { fondo: string; marco: "web" | "afiche"; clara?: boolean };
+const portadaBase: Portada = { fondo: "linear-gradient(160deg, #1d2030, #0f1117)", marco: "web" };
+const portada: Record<string, Portada> = {
+  neweb: { fondo: "radial-gradient(90% 80% at 78% 20%, rgba(255, 128, 40, .55), transparent 60%), radial-gradient(60% 60% at 10% 100%, rgba(80, 60, 255, .35), transparent 70%), #08080c", marco: "web" },
+  "pack-distribuidora": { fondo: "radial-gradient(80% 90% at 85% 10%, #2f8a5a, transparent 65%), linear-gradient(160deg, #134a30, #0b2a1c)", marco: "web" },
+  "recuperar-el-planeta": { fondo: "linear-gradient(180deg, #7fb2e0 0%, #bcd6ee 55%, #eef3f8 100%)", marco: "web", clara: true },
+  "app-visual": { fondo: "radial-gradient(70% 70% at 30% 20%, #5b72ff, transparent 70%), #2238e0", marco: "afiche" },
+};
+
 /* Fotos propias de cada sección (generadas para el sitio). */
 const escena = {
   web: "/inicio/web.webp",
@@ -367,32 +379,49 @@ export default function Inicio() {
             </p>
           </div>
           <ul className="archivo-grilla">
-            {works.map((w) => (
-              <li key={w.id} className="tarjeta">
-                <a href={`/trabajos/${w.id}`}>
-                  <span className="tarjeta-img">
-                    {w.preview && (
-                      <Image
-                        src={w.preview}
-                        alt={w.alt}
-                        fill
-                        sizes="(max-width: 760px) 90vw, 24vw"
-                        style={{ objectPosition: w.previewPosition ?? "50% 0%" }}
-                      />
-                    )}
-                  </span>
-                  <svg className="muesca" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M.5 0V19.5H165L179 1H300" />
-                  </svg>
-                  <span className="tarjeta-pie">
-                    <span className="mono">{w.kind}</span>
-                    <span className="tarjeta-nom">
-                      {w.title} <em>{w.year}</em>
+            {works.map((w, i) => {
+              const pt = portada[w.id] ?? portadaBase;
+              return (
+                <li key={w.id} className="tarjeta">
+                  <a href={`/trabajos/${w.id}`}>
+                    <span
+                      className={`portada es-${pt.marco}${pt.clara ? " es-clara" : ""}`}
+                      style={{ ["--fondo" as string]: pt.fondo } as React.CSSProperties}
+                    >
+                      <span className="portada-n mono">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="portada-tipo mono">{w.kind.split("/")[0].trim()}</span>
+                      {w.preview && (
+                        <span className="ventana">
+                          {pt.marco === "web" && (
+                            <span className="ventana-barra" aria-hidden="true">
+                              <i />
+                              <i />
+                              <i />
+                              <b>{w.title}</b>
+                            </span>
+                          )}
+                          <span className="ventana-pantalla">
+                            <Image
+                              src={w.preview}
+                              alt={w.alt}
+                              fill
+                              sizes="(max-width: 760px) 90vw, 26vw"
+                              style={{ objectPosition: pt.marco === "web" ? "50% 0%" : w.previewPosition ?? "50% 50%" }}
+                            />
+                          </span>
+                        </span>
+                      )}
                     </span>
-                  </span>
-                </a>
-              </li>
-            ))}
+                    <span className="tarjeta-pie">
+                      <span className="tarjeta-nom">{w.title}</span>
+                      <em className="tarjeta-ano">{w.year}</em>
+                      <span className="tarjeta-tipo mono">{w.kind}</span>
+                      <span className="tarjeta-ir" aria-hidden="true"><Flecha /></span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
           <div className="archivo-cierre">
             <span className="emblema"><Marca /></span>
