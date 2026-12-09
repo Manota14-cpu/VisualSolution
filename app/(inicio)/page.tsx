@@ -71,6 +71,9 @@ const escena = {
   rodaje: "/inicio/rodaje.webp",
   equipo: "/inicio/equipo.webp",
   lanzamiento: "/inicio/lanzamiento.webp",
+  microfono: "/inicio/microfono.webp",
+  camara3d: "/inicio/camara-3d.webp",
+  cursor: "/inicio/cursor.webp",
 };
 
 /* El manifiesto, palabra por palabra. Las marcadas van en la voz fina
@@ -84,16 +87,16 @@ const manifiesto: [string, boolean?][] = [
 /* El collage, en unidades de un lienzo de 1440 de ancho: en pantalla
    grande cada pieza cae donde la puso el diseño, y sp es cuánto se
    adelanta o se atrasa con el scroll. */
-type Pieza = { src?: string; tresd?: boolean; cap: string; x: number; y: number; w: number; h: number; sp: number; bn?: boolean; href?: string; pos?: string };
+type Pieza = { src?: string; tresd?: boolean; objeto?: boolean; cap: string; x: number; y: number; w: number; h: number; sp: number; bn?: boolean; href?: string; pos?: string };
 const collage: Pieza[] = [
-  { src: foto.pack, cap: "Pack Distribuidora, 2026", x: 16, y: 140, w: 250, h: 300, sp: 0.08, bn: true, href: "/trabajos/pack-distribuidora" },
-  { src: foto.planeta, cap: "Recuperar el planeta, 2026", x: 1180, y: 60, w: 244, h: 190, sp: -0.06, bn: true, href: "/trabajos/recuperar-el-planeta" },
+  { src: escena.microfono, objeto: true, cap: "Sonido directo", x: 16, y: 140, w: 250, h: 300, sp: 0.08, pos: "50% 50%" },
+  { src: escena.camara3d, objeto: true, cap: "Cámara de cine", x: 1180, y: 60, w: 244, h: 190, sp: -0.06, pos: "50% 48%" },
   { tresd: true, cap: "Símbolo VS · 3D en vivo", x: 560, y: 330, w: 600, h: 380, sp: 0.03 },
-  { src: foto.app, cap: "App Visual, 2026", x: 1210, y: 500, w: 190, h: 190, sp: -0.1, bn: true, href: "/trabajos/app-visual", pos: "50% 52%" },
+  { src: escena.cursor, objeto: true, cap: "Interfaz", x: 1210, y: 500, w: 190, h: 190, sp: -0.1, pos: "50% 50%" },
   { src: escena.estudio, cap: "El estudio, 2026", x: 144, y: 560, w: 270, h: 200, sp: 0.12, bn: true },
   { src: escena.interfaz, cap: "Detalle de interfaz", x: 60, y: 880, w: 230, h: 290, sp: -0.04, bn: true, pos: "50% 45%" },
   { src: escena.producto, cap: "Foto de producto", x: 330, y: 840, w: 150, h: 190, sp: 0.1, pos: "42% 50%" },
-  { src: escena.rodaje, cap: "Detrás de cámara", x: 800, y: 880, w: 330, h: 250, sp: -0.07, pos: "50% 55%" },
+  { src: escena.rodaje, cap: "Detrás de cámara", x: 800, y: 950, w: 330, h: 250, sp: -0.07, pos: "50% 55%" },
 ];
 const u = (n: number) => `calc(${n} * var(--u))`;
 
@@ -291,7 +294,7 @@ export default function Inicio() {
                       <Logo3D className="logo3d" />
                     </span>
                   ) : (
-                    <span className="im">
+                    <span className={p.objeto ? "im es-objeto" : "im"}>
                       <Image
                         src={p.src!}
                         alt=""
@@ -358,14 +361,16 @@ export default function Inicio() {
           <div className="nubes-img">
             <video
               id="nubesVideo"
-              src="/video/nubes.mp4"
               poster="/video/nubes.webp"
               muted
               loop
               playsInline
               preload="none"
               aria-label="Un camarógrafo filma desde una terraza por encima de las nubes"
-            />
+            >
+              <source src="/video/nubes-1080.mp4" type="video/mp4" media="(min-width: 1100px)" />
+              <source src="/video/nubes.mp4" type="video/mp4" />
+            </video>
           </div>
           <p className="nubes-txt">
             <span className="fuerte">Trabajamos</span>

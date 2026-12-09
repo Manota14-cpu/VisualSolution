@@ -228,6 +228,13 @@ a.ph:hover img { filter: none; transform: scale(1.03); }
 .logo3d { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
 .logo3d.listo { opacity: 1; }
 .logo3d canvas { display: block; width: 100% !important; height: 100% !important; }
+/* los objetos 3D renderizados flotan apenas, como el logo; la escala de
+   base evita que al moverse se vea el borde */
+.im.es-objeto { background: #efeae1; border-radius: 6px; }
+.im.es-objeto img { scale: 1.08; animation: flotar 7s ease-in-out infinite; }
+.ph:nth-of-type(3n) .im.es-objeto img { animation-delay: -2.3s; animation-duration: 8s; }
+.ph:nth-of-type(3n + 1) .im.es-objeto img { animation-delay: -4.6s; }
+@keyframes flotar { 0%, 100% { translate: 0 -1.6%; rotate: -.6deg; } 50% { translate: 0 1.6%; rotate: .6deg; } }
 .cita { position: absolute; font-family: var(--f-d); font-weight: 300; font-size: max(15px, calc(23 * var(--u))); line-height: 1.28; letter-spacing: -.02em; }
 .firma-cita { position: absolute; left: calc(562 * var(--u)); top: calc(244 * var(--u)); width: calc(52 * var(--u)); color: var(--azul); }
 
@@ -587,6 +594,7 @@ a.ph:hover img { filter: none; transform: scale(1.03); }
 
 /* ------------------------------------------------------------ movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
+  .im.es-objeto img { animation: none; }
   .menu, .menu nav a, .boton, .ficha, .ventana, .im img { transition: none !important; }
 }
 
