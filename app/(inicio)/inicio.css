@@ -503,7 +503,7 @@ a.ph:hover img { filter: none; transform: scale(1.03); }
 .pie-mq span { font-family: var(--f-d); font-weight: 300; font-size: 22px; text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; }
 .pie-boton { position: absolute !important; z-index: 3; bottom: 0; left: 50%; transform: translateX(-50%); border-radius: 6px 6px 0 0; }
 .pie-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-.pie-legal nav { display: flex; gap: 16px; }
+.pie-legal nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .pie-legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 4px 18px; color: #fff; font-size: 12px; font-weight: 600; }
 
 /* ------------------------------------------------------------ whatsapp */

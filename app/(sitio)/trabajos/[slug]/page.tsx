@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CaseNav, CaseStudy } from "@/components/site/CaseStudy";
+import { CaseStudy } from "@/components/site/CaseStudy";
 import { Mark } from "@/components/brand/Mark";
-import { works, site } from "@/lib/content";
+import { legal, paginasLegales, works, site } from "@/lib/content";
 
 /* Página real por proyecto: la que recibe quien abre el enlace directo
    o llega desde un buscador. Dentro del sitio, la grilla abre el mismo
@@ -61,15 +61,28 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           </a>
           <a className="inline-flex items-center gap-2" href="/" aria-label={`${site.name}, inicio`}>
             <Mark className="block h-auto w-[22px]" />
-            <span className="hidden text-sm font-medium text-azul sm:inline">
+            <span className="text-sm font-medium text-azul">
               Visual <span className="text-azul/80">Solution</span>
             </span>
           </a>
-          <CaseNav work={work} />
         </div>
       </div>
 
       <CaseStudy work={work} />
+
+      <footer className="mx-auto flex w-full max-w-[1100px] flex-wrap justify-center gap-x-5 gap-y-2 px-4 pb-10 pt-4 text-xs text-azul/80 md:px-10">
+        <span>
+          © {legal.year} {legal.holder}
+        </span>
+        {paginasLegales.map((l) => (
+          <a key={l.href} className="underline underline-offset-4" href={l.href}>
+            {l.label}
+          </a>
+        ))}
+        <a className="underline underline-offset-4" href={legal.consumidor.url} target="_blank" rel="noopener noreferrer">
+          {legal.consumidor.leyenda}
+        </a>
+      </footer>
     </main>
   );
 }

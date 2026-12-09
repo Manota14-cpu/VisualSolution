@@ -3,164 +3,142 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { flushSync } from "react-dom";
-import { Reveal, SplitHeading } from "@/components/motion/Reveal";
+import { Reveal, SplitHeading, useReveal } from "@/components/motion/Reveal";
 import { CaseLayer } from "@/components/site/CaseLayer";
 import { scrollToId } from "@/components/motion/MotionProvider";
 import { useMotionEnv, withTransition } from "@/lib/motion";
-import { etiquetaEnlace, numeroDeSeccion, works, type Work } from "@/lib/content";
+import { etiquetaEnlace, workFilters, works, type Work } from "@/lib/content";
 import { MetalFaz } from "@/components/brand/MetalRig";
-import { Eyebrow } from "@/components/site/Eyebrow";
-import { Flecha } from "@/components/ui/Flecha";
 
 /* ============================================================
    EL CATÁLOGO
-   Un acordeón: los trabajos en fila, como los lomos de una carpeta.
-   El abierto se lleva la mitad del ancho, en color, con su nombre y
-   sus acciones; los cerrados quedan angostos e impresos en la tinta
-   de la marca (gris, velo azul y la trama), con el nombre de costado.
-   Con mouse se abre el que tiene el cursor encima; con el dedo o el
-   teclado, el que se toca o se elige. En el teléfono la fila pasa a
-   columna.
+   Con pocos trabajos, una grilla de piezas iguales no ayuda: cuando
+   el número es impar el primero ocupa el ancho completo y el resto
+   va de a dos, así la sección tiene una entrada clara en vez de
+   varias cosas del mismo peso compitiendo. Con número par la grilla
+   de dos columnas cierra sola y no hace falta.
 
-   Los cerrados se inclinan apenas hacia el abierto y su imagen se
-   corre hacia él: la fila tiene profundidad y el ojo va solo al que
-   importa. Todo es CSS: el componente sólo dice cuál está abierto.
+   Cada tarjeta muestra el proyecto adentro de una ventana de
+   navegador: es lo que dice, sin explicarlo, que esto es un sitio
+   que funciona y no una maqueta. Si todavía no hay captura, la
+   ventana se llena con la plancha del sistema y el nombre del
+   proyecto — nunca una imagen rota.
 
-   La acción principal abre el sitio en vivo; la ficha sigue como
-   segunda puerta.
+   La acción principal abre el sitio en vivo en una pestaña nueva.
+   La ficha —la que existía antes, con capítulos y transición de
+   vista— sigue estando, como segunda puerta.
    ============================================================ */
-
-/* Qué parte del ancho se lleva el abierto (sin contar los huecos). */
-const ABIERTO = 0.52;
 
 const morphNameFor = (id: string) => `caso-${id}`;
 
-const dosCifras = (n: number) => String(n).padStart(2, "0");
+/* La ventana: el marco de navegador con la captura adentro. */
+function Ventana({ work, morphing }: { work: Work; morphing: boolean }) {
+  const morph = morphing
+    ? ({ viewTransitionName: morphNameFor(work.id) } as React.CSSProperties)
+    : undefined;
 
-function Hoja({
+  return (
+    <div className="ventana" aria-hidden="true">
+      <div className="ventana-barra">
+        <span />
+        <span />
+        <span />
+        {work.url && <p className="ventana-url">{work.url.replace(/^https?:[/][/]/, "")}</p>}
+      </div>
+
+      <div className="ventana-vista" style={morph}>
+        {work.preview ? (
+          <Image
+            src={work.preview}
+            alt=""
+            fill
+            sizes="(max-width: 900px) 100vw, 60vw"
+            className="object-cover object-top"
+            style={work.previewPosition ? { objectPosition: work.previewPosition } : undefined}
+          />
+        ) : (
+          /* Sin captura, la ventana no queda vacía ni rota: se llena
+             con la plancha y el nombre, que es material del sistema. */
+          <div className="ventana-plancha">
+            <span>{work.title}</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Tarjeta({
   work,
-  indice,
-  activa,
-  lado,
-  deriva,
+  ancha,
+  hidden,
   morphing,
-  onActivar,
-  onTecla,
   onOpen,
 }: {
   work: Work;
-  indice: number;
-  activa: boolean;
-  /* De qué lado del abierto queda: hacia ahí se inclina. */
-  lado: "antes" | "despues" | null;
-  /* Cuántos lugares lo separan del abierto, con signo y tope en 1.5:
-     cuánto se corre la imagen. */
-  deriva: number;
+  ancha: boolean;
+  hidden: boolean;
   morphing: boolean;
-  onActivar: () => void;
-  onTecla: (e: React.KeyboardEvent<HTMLButtonElement>) => void;
   onOpen: (w: Work) => void;
 }) {
-  const id = `trabajo-${work.id}`;
+  const ref = useReveal<HTMLDivElement>();
   const externo = !!work.url;
   /* Sin sitio en vivo la acción lleva a la ficha, y la etiqueta dice lo
      que es cada cosa: una app se conoce, un sitio se mira. */
   const etiquetaFicha = work.category === "software" ? "Conocer la app" : "Ver ficha del proyecto";
-  const n = dosCifras(indice + 1);
 
   return (
-    <li
-      className={`hoja ${activa ? "is-activa" : ""} ${lado ? `es-${lado}` : ""}`}
-      style={{ ["--i" as string]: indice, ["--deriva" as string]: deriva } as React.CSSProperties}
-      onPointerEnter={(e) => e.pointerType === "mouse" && onActivar()}
-    >
-      {/* El marco es el que viaja a la ficha cuando se abre: tiene la
-          medida exacta del panel, sin lo que la imagen asoma de más. */}
-      <div
-        className="hoja-marco"
-        aria-hidden="true"
-        style={morphing ? ({ viewTransitionName: morphNameFor(work.id) } as React.CSSProperties) : undefined}
-      >
-        <div className="hoja-imagen">
-          {work.preview ? (
-            <Image
-              src={work.preview}
-              alt=""
-              fill
-              sizes="(max-width: 899px) 100vw, 720px"
-              className="object-cover"
-              style={work.previewPosition ? { objectPosition: work.previewPosition } : undefined}
-            />
-          ) : (
-            /* Sin captura, el panel no queda vacío ni roto: se llena con
-               la plancha y el nombre, que es material del sistema. */
-            <div className="ventana-plancha">
-              <span>{work.title}</span>
-            </div>
+    <div ref={ref} className={`rv ${ancha ? "md:col-span-2" : ""}`} hidden={hidden}>
+      <article className={`obra ${ancha ? "es-ancha" : ""} ${work.pending ? "es-pendiente" : ""}`}>
+        <Ventana work={work} morphing={morphing} />
+
+        <div className="obra-cuerpo">
+          <div className="obra-meta">
+            <span className="badge">{work.kind}</span>
+            {work.pending && <span className="badge obra-espera">En preparación</span>}
+            <span className="obra-anio">{work.year}</span>
+          </div>
+
+          <h3 className="obra-titulo">{work.title}</h3>
+          {work.short && <p className="obra-texto">{work.short}</p>}
+
+          {work.tech && (
+            <ul className="obra-tech">
+              {work.tech.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
           )}
-        </div>
-      </div>
 
-      {/* El lomo: número y nombre de costado, sólo con el panel cerrado. */}
-      <span className="hoja-lomo" aria-hidden="true">
-        <span className="hoja-n">{n}</span>
-        <span className="hoja-lomo-titulo">{work.title}</span>
-      </span>
-
-      {/* Todo el panel es el botón que lo abre. Abierto sigue ahí, por
-          debajo de las acciones, para que el teclado no pierda el lugar. */}
-      <button
-        type="button"
-        className="hoja-gatillo"
-        aria-expanded={activa}
-        aria-controls={id}
-        aria-label={`${work.title}, ${work.kind}`}
-        onClick={onActivar}
-        onKeyDown={onTecla}
-      />
-
-      {/* inert saca del tabulador y del árbol de accesibilidad lo que no
-          se ve: las acciones de un panel cerrado no se pueden tocar. */}
-      <div className="hoja-detalle" id={id} inert={!activa}>
-        <p className="hoja-meta">
-          <span className="hoja-n">{n}</span>
-          <i aria-hidden="true" />
-          {work.kind}
-          {work.pending && <span className="badge">En preparación</span>}
-        </p>
-        <h3 className="hoja-titulo">{work.title}</h3>
-        {work.short && <p className="hoja-texto">{work.short}</p>}
-
-        <div className="hoja-acciones">
-          {externo ? (
-            <>
-              <a className="btn btn-metal btn-sm" href={work.url} target="_blank" rel="noopener noreferrer">
+          <div className="obra-acciones">
+            {externo ? (
+              <>
+                <a className="btn btn-metal btn-sm" href={work.url} target="_blank" rel="noopener noreferrer">
+                  <MetalFaz />
+                  <i className="diamond" aria-hidden="true" />
+                  {etiquetaEnlace(work.url!)}
+                  <span className="sr-only"> (se abre en una pestaña nueva)</span>
+                </a>
+                <button className="obra-ficha" type="button" onClick={() => onOpen(work)}>
+                  Ver ficha
+                </button>
+              </>
+            ) : (
+              <button className="btn btn-metal btn-sm" type="button" onClick={() => onOpen(work)}>
                 <MetalFaz />
                 <i className="diamond" aria-hidden="true" />
-                {etiquetaEnlace(work.url!)}
-                <Flecha externa />
-                <span className="sr-only"> (se abre en una pestaña nueva)</span>
-              </a>
-              <button className="hoja-ficha" type="button" onClick={() => onOpen(work)}>
-                Ver ficha
-                <Flecha />
+                {etiquetaFicha}
               </button>
-            </>
-          ) : (
-            <button className="btn btn-metal btn-sm" type="button" onClick={() => onOpen(work)}>
-              <MetalFaz />
-              <i className="diamond" aria-hidden="true" />
-              {etiquetaFicha}
-              <Flecha />
-            </button>
-          )}
+            )}
+          </div>
         </div>
-      </div>
-    </li>
+      </article>
+    </div>
   );
 }
 
 export function Works() {
+  const [filter, setFilter] = useState("todos");
   const [open, setOpen] = useState<Work | null>(null);
   /* Se separa del abierto: el nombre de transición debe estar puesto en
      la pieza ANTES de que empiece la captura, y seguir puesto hasta que
@@ -169,26 +147,15 @@ export function Works() {
   const { reduce } = useMotionEnv();
   const pushedUrl = useRef(false);
 
-  /* ---- el acordeón ---- */
-  const [activa, setActiva] = useState(0);
-  const lista = useRef<HTMLUListElement>(null);
-  const total = works.length;
-  /* Cuánto crece el abierto para quedarse con ABIERTO del ancho: los
-     cerrados crecen 1 cada uno. */
-  const crece = (ABIERTO * (total - 1)) / (1 - ABIERTO);
+  const visible = works.filter((w) => filter === "todos" || w.category === filter);
+  /* La primera tarjeta ocupa el ancho completo sólo cuando quedan
+     impares: con un número par la grilla de dos columnas cierra sola, y
+     una ancha dejaría la última suelta a media fila. */
+  const impar = visible.length % 2 === 1;
 
-  /* Las flechas recorren los paneles como pestañas: mueven el foco al
-     vecino y lo abren. */
-  const tecla = useCallback(
-    (i: number) => (e: React.KeyboardEvent<HTMLButtonElement>) => {
-      const paso = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
-      if (!paso) return;
-      e.preventDefault();
-      const n = (i + paso + total) % total;
-      setActiva(n);
-      lista.current?.querySelectorAll<HTMLButtonElement>(".hoja-gatillo")[n]?.focus();
-    },
-    [total]
+  const pick = useCallback(
+    (id: string) => withTransition(() => flushSync(() => setFilter(id)), reduce),
+    [reduce]
   );
 
   /* Cerrar de verdad. Lo llama sólo el popstate, para que haya un
@@ -229,90 +196,63 @@ export function Works() {
     return () => window.removeEventListener("popstate", onPop);
   }, [closeNow]);
 
-  /* Pasar a otro trabajo sin cerrar la capa. La URL se reemplaza y no
-     se apila: atrás sigue cerrando la ficha. El panel de ese trabajo
-     queda abierto en el acordeón y lleva el nombre de transición, así
-     al cerrar la imagen vuelve a su lugar. */
-  const irA = useCallback(
-    (work: Work) => {
-      setActiva(works.findIndex((w) => w.id === work.id));
-      withTransition(
-        () =>
-          flushSync(() => {
-            setMorphId(work.id);
-            setOpen(work);
-          }),
-        reduce
-      );
-      history.replaceState({ caso: work.id }, "", `/trabajos/${work.id}`);
-    },
-    [reduce]
-  );
-
   const consultar = useCallback(() => {
     close();
     window.setTimeout(() => scrollToId("contacto"), 220);
   }, [close]);
 
   return (
-    <section className="seccion" id="trabajos" aria-labelledby="trabajos-titulo">
+    <section className="bg-fondo py-20 md:py-28" id="trabajos">
       <div className="mx-auto w-full max-w-[1200px] px-4 md:px-10">
-        {/* Una sola palabra a escala de cartel: es la sección que vende, y
-            el titular más grande de la página después del hero. */}
-        <div className="cabecera">
+        <div className="mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <Reveal>
-            <Eyebrow n={numeroDeSeccion("#trabajos")}>Proyectos</Eyebrow>
-            <div className="titulo-con-cuenta">
-              <SplitHeading id="trabajos-titulo" text="Trabajos" className="display display-xl" />
-              {/* La cuenta, en superíndice como en un índice editorial. Es
-                  decorado: los números de los paneles ya la dicen. */}
-              <span className="titulo-cuenta" aria-hidden="true">
-                {dosCifras(total)}
-              </span>
-            </div>
+            <SplitHeading text="Trabajos" className="display display-md" />
+            <p className="mt-6 max-w-[54ch] text-base leading-relaxed text-azul/85">
+              Sitios web, tiendas online y software a medida. Los que están publicados se pueden
+              recorrer desde acá: preferimos mostrarlos funcionando antes que contarlos.
+            </p>
           </Reveal>
-          <Reveal delay={1} className="cabecera-texto">
-            <p>Proyectos reales, funcionando. Elegí uno y entrá a verlo.</p>
-            <a className="link link-flecha mt-5" href="#contacto">
-              Contanos tu proyecto
-              <Flecha />
-            </a>
+          <Reveal as="a" delay={1} className="link shrink-0" href="#contacto">
+            Contanos tu proyecto
           </Reveal>
         </div>
 
-        <Reveal>
-          <ul
-            ref={lista}
-            className="acordeon"
-            aria-label="Trabajos"
-            style={
-              {
-                ["--n" as string]: total,
-                ["--abierto" as string]: ABIERTO,
-                ["--crece" as string]: crece.toFixed(3),
-              } as React.CSSProperties
-            }
-          >
-            {works.map((w, i) => (
-              <Hoja
+        <Reveal className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar trabajos por tipo">
+          {workFilters.map((f) => (
+            <button
+              key={f.id}
+              className="pill"
+              type="button"
+              aria-pressed={filter === f.id}
+              onClick={() => pick(f.id)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </Reveal>
+
+        {/* Con un número impar de trabajos el primero ocupa el ancho
+            completo y el resto va de a dos. Con el filtro puesto, el que
+            quede primero manda. */}
+        <div className="obras">
+          {works.map((w) => {
+            const oculto = filter !== "todos" && w.category !== filter;
+            return (
+              <Tarjeta
                 key={w.id}
                 work={w}
-                indice={i}
-                activa={i === activa}
-                lado={i < activa ? "antes" : i > activa ? "despues" : null}
-                deriva={Math.max(-1.5, Math.min(1.5, activa - i))}
-                /* El nombre de transición no puede estar dos veces en la
-                   página: el panel lo lleva sólo con la ficha cerrada, y
-                   la portada de la ficha sólo con la ficha abierta. Si
-                   coinciden, el navegador cancela la transición. */
-                morphing={morphId === w.id && !open}
-                onActivar={() => setActiva(i)}
-                onTecla={tecla(i)}
+                ancha={impar && visible[0]?.id === w.id}
+                hidden={oculto}
+                morphing={morphId === w.id}
                 onOpen={show}
               />
-            ))}
-          </ul>
-        </Reveal>
+            );
+          })}
+        </div>
+
+        {visible.length === 0 && (
+          <p className="mt-8 label text-azul/80">No hay trabajos de ese tipo todavía.</p>
+        )}
       </div>
 
       {open && (
@@ -321,9 +261,6 @@ export function Works() {
           morphName={morphId === open.id ? morphNameFor(open.id) : undefined}
           onClose={close}
           onConsult={consultar}
-          onGo={irA}
-          anterior={works[(works.indexOf(open) - 1 + total) % total]}
-          siguiente={works[(works.indexOf(open) + 1) % total]}
         />
       )}
     </section>

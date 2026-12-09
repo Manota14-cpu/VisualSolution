@@ -36,6 +36,7 @@ export const metadata: Metadata = {
   /* Sin metadataBase, cualquier ruta relativa de las tarjetas de
      compartir queda sin resolver y el enlace se ve vacío. */
   metadataBase: new URL(siteUrl),
+  verification: site.googleVerification ? { google: site.googleVerification } : undefined,
   title: {
     default: site.title,
     template: `%s — ${site.name}`,
@@ -58,7 +59,6 @@ export const metadata: Metadata = {
      nombrarla acá, Next la engancha sola. */
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
-  verification: site.googleVerification ? { google: site.googleVerification } : undefined,
   /* El ícono sale de la pieza del estudio: el VS azul sobre papel
      cuadriculado. Los tamaños chicos van recortados más cerca de la marca
      para que a 32px no sea casi todo fondo; el de 180 es la pieza entera. */
@@ -88,11 +88,6 @@ const datosDelEstudio = {
   sameAs: [site.instagram.url, site.tiktok, site.youtube],
   copyrightHolder: { "@type": "Organization", name: legal.holder, url: siteUrl },
   copyrightYear: legal.year,
-  /* Los datos del titular sólo salen cuando están cargados en
-     lib/content: un buscador no puede recibir un CUIT vacío. */
-  ...(legal.titular ? { legalName: legal.titular } : {}),
-  ...(legal.cuit ? { taxID: legal.cuit } : {}),
-  ...(legal.domicilio ? { address: legal.domicilio } : {}),
   areaServed: "AR",
   knowsLanguage: "es",
   hasOfferCatalog: {
@@ -116,6 +111,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
+      /* El script del inicio marca <html> con "js" antes de que cargue React;
+         sin esto, React avisa que la clase no coincide con la del servidor. */
+      suppressHydrationWarning
       lang="es"
       className={`${dmSans.variable} ${unbounded.variable} ${geist.variable} ${geistMono.variable}`}
     >

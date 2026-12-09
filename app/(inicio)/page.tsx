@@ -622,6 +622,7 @@ export default function Inicio() {
             {paginasLegales.map((l) => (
               <a key={l.href} href={l.href}>{l.label}</a>
             ))}
+            <a href={legal.consumidor.url} target="_blank" rel="noopener noreferrer">{legal.consumidor.leyenda}</a>
           </nav>
           <p>{legal.credit}</p>
         </div>
