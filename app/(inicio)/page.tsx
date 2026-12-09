@@ -48,6 +48,18 @@ const foto = {
   estudio: "/video/manotacielo-poster.jpg",
 };
 
+/* Fotos propias de cada sección (generadas para el sitio). */
+const escena = {
+  web: "/inicio/web.webp",
+  camara: "/inicio/camara.webp",
+  estudio: "/inicio/estudio.webp",
+  interfaz: "/inicio/interfaz.webp",
+  producto: "/inicio/producto.webp",
+  rodaje: "/inicio/rodaje.webp",
+  equipo: "/inicio/equipo.webp",
+  lanzamiento: "/inicio/lanzamiento.webp",
+};
+
 /* El manifiesto, palabra por palabra. Las marcadas van en la voz fina
    y azul; el resto se enciende con el scroll. */
 const manifiesto: [string, boolean?][] = [
@@ -65,10 +77,10 @@ const collage: Pieza[] = [
   { src: foto.planeta, cap: "Recuperar el planeta, 2026", x: 1180, y: 60, w: 244, h: 190, sp: -0.06, bn: true, href: "/trabajos/recuperar-el-planeta" },
   { src: foto.neweb, cap: "NEWEB, 2026", x: 560, y: 330, w: 600, h: 380, sp: 0.03, href: "/trabajos/neweb" },
   { src: foto.app, cap: "App Visual, 2026", x: 1210, y: 500, w: 190, h: 190, sp: -0.1, bn: true, href: "/trabajos/app-visual", pos: "50% 52%" },
-  { src: foto.estudio, cap: "El estudio, 2026", x: 144, y: 560, w: 270, h: 200, sp: 0.12, bn: true },
-  { src: foto.neweb, cap: "Detalle de interfaz", x: 60, y: 880, w: 230, h: 290, sp: -0.04, bn: true, pos: "50% 20%" },
-  { src: foto.pack, cap: "Catálogo, 2026", x: 330, y: 840, w: 150, h: 190, sp: 0.1, pos: "30% 40%" },
-  { src: foto.planeta, cap: "Infografía, 2026", x: 800, y: 880, w: 330, h: 250, sp: -0.07 },
+  { src: escena.estudio, cap: "El estudio, 2026", x: 144, y: 560, w: 270, h: 200, sp: 0.12, bn: true },
+  { src: escena.interfaz, cap: "Detalle de interfaz", x: 60, y: 880, w: 230, h: 290, sp: -0.04, bn: true, pos: "50% 45%" },
+  { src: escena.producto, cap: "Foto de producto", x: 330, y: 840, w: 150, h: 190, sp: 0.1, pos: "42% 50%" },
+  { src: escena.rodaje, cap: "Detrás de cámara", x: 800, y: 880, w: 330, h: 250, sp: -0.07, pos: "50% 55%" },
 ];
 const u = (n: number) => `calc(${n} * var(--u))`;
 
@@ -293,10 +305,10 @@ export default function Inicio() {
         {/* ---------------------------------------------------- web / cámara */}
         <section id="web-camara" className="dos" data-tema="claro" data-suelo="#EFEBE3">
           <div className="dos-izq" aria-hidden="true">
-            <Image src={foto.pack} alt="" fill sizes="40vw" />
+            <Image src={escena.web} alt="" fill sizes="40vw" />
           </div>
           <div className="dos-der" aria-hidden="true">
-            <Image src={foto.estudio} alt="" fill sizes="36vw" />
+            <Image src={escena.camara} alt="" fill sizes="36vw" />
           </div>
           <div className="dos-cols">
             <div className="col col-izq">
@@ -390,12 +402,12 @@ export default function Inicio() {
         </section>
 
         {/* ---------------------------------------------------- servicios */}
-        <section id="servicios" className="servicios" data-tema="claro" data-suelo="#EFEBE3">
-          <div className="servicios-arco" aria-hidden="true" />
-          <div className="servicios-foto sp" data-sp="0.06" aria-hidden="true">
-            <Image src={foto.app} alt="" fill sizes="30vw" style={{ objectPosition: "50% 52%" }} />
+        <section id="servicios" className="servicios" data-tema="oscuro" data-suelo="#EFEBE3">
+          <div className="servicios-arco" data-tema="claro" aria-hidden="true" />
+          <div className="servicios-foto sp" data-tema="claro" data-sp="0.06" aria-hidden="true">
+            <Image src={escena.equipo} alt="" fill sizes="30vw" style={{ objectPosition: "38% 50%" }} />
           </div>
-          <div className="servicios-cab">
+          <div className="servicios-cab" data-tema="claro">
             <p className="mono etiqueta"><Marca /> Servicios</p>
             <h2 className="tw">
               <span className="fuerte">Un solo equipo</span>
@@ -405,7 +417,7 @@ export default function Inicio() {
             <p>Diseño, código y cámara bajo el mismo techo. Presupuesto cerrado, fecha de entrega fija y todo a tu nombre.</p>
             <Boton href="#contacto">Empezar proyecto</Boton>
           </div>
-          <ul className="fichas">
+          <ul className="fichas" data-tema="claro">
             {services.map((s, i) => (
               <li key={s.id} className="ficha">
                 <span className="ficha-cod">{CODIGOS[s.id] ?? s.id.slice(0, 3).toUpperCase()}</span>
@@ -537,7 +549,7 @@ export default function Inicio() {
             <span className="fina">lanzamiento.</span>
           </h2>
           <div className="pie-arco" id="pieArco" aria-hidden="true">
-            <Image src={foto.estudio} alt="" fill sizes="30vw" />
+            <Image src={escena.lanzamiento} alt="" fill sizes="30vw" style={{ objectPosition: "60% 50%" }} />
           </div>
           <nav className="pie-nav pie-a" aria-label="Páginas">
             <span className="mono">Páginas</span>
