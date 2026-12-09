@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseStudy } from "@/components/site/CaseStudy";
 import { Mark } from "@/components/brand/Mark";
@@ -48,7 +47,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
     <main id="main">
       <div className="case-bar">
         <div className="mx-auto flex w-full max-w-[1100px] items-center justify-between gap-4 px-4 md:px-10">
-          <Link className="case-back" href="/#trabajos">
+          <a className="case-back" href="/#trabajos">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path
                 d="M10 2 4 8l6 6"
@@ -59,13 +58,13 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
               />
             </svg>
             Catálogo
-          </Link>
-          <Link className="inline-flex items-center gap-2" href="/" aria-label={`${site.name}, inicio`}>
+          </a>
+          <a className="inline-flex items-center gap-2" href="/" aria-label={`${site.name}, inicio`}>
             <Mark className="block h-auto w-[22px]" />
             <span className="text-sm font-medium text-azul">
               Visual <span className="text-azul/80">Solution</span>
             </span>
-          </Link>
+          </a>
         </div>
       </div>
 

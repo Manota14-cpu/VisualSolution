@@ -1,10 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans } from "next/font/google";
-import "./globals.css";
-import { MotionProvider } from "@/components/motion/MotionProvider";
-import { MetalRig } from "@/components/brand/MetalRig";
-import { BackToTop, Grain, Preloader, ScrollProgress } from "@/components/motion/Chrome";
-import { WhatsAppFlotante } from "@/components/site/WhatsAppFlotante";
+import { DM_Sans, Geist, Geist_Mono, Unbounded } from "next/font/google";
 import { legal, services, site, siteUrl } from "@/lib/content";
 
 /* next/font descarga y sirve las tipografías desde el propio dominio:
@@ -15,6 +10,24 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
   weight: ["500"],
   variable: "--font-dm-sans",
+  display: "swap",
+});
+
+/* El inicio usa otra voz: Unbounded para los titulares, en dos pesos que
+   conversan (el grueso afirma, el ultrafino en azul subraya), Geist para
+   el texto y Geist Mono para las etiquetas. Las páginas de trabajos
+   siguen con DM Sans. */
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  weight: ["200", "300", "600", "700"],
+  variable: "--font-unbounded",
+  display: "swap",
+});
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
@@ -87,12 +100,19 @@ const datosDelEstudio = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EAF0F6",
+  themeColor: "#F5F2EB",
 };
 
+/* La raíz sólo pone lo común: tipografías, datos estructurados y el
+   documento. El sistema visual lo trae cada grupo de rutas: el inicio
+   (app/(inicio)) tiene el suyo y las páginas de trabajos
+   (app/(sitio)) conservan Tinta Azul con sus elementos fijos. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={dmSans.variable}>
+    <html
+      lang="es"
+      className={`${dmSans.variable} ${unbounded.variable} ${geist.variable} ${geistMono.variable}`}
+    >
       <body>
         <script
           type="application/ld+json"
@@ -100,23 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
              nada de lo que escribe un visitante acá adentro. */
           dangerouslySetInnerHTML={{ __html: JSON.stringify(datosDelEstudio) }}
         />
-        <Preloader />
-        <ScrollProgress />
-        <Grain />
-        <MotionProvider />
-        <MetalRig />
-
-        <a
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-pills focus:bg-azul focus:px-5 focus:py-3 focus:text-papel"
-          href="#main"
-        >
-          Ir al contenido
-        </a>
-
         {children}
-
-        <WhatsAppFlotante />
-        <BackToTop />
       </body>
     </html>
   );

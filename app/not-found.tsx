@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import "./globals.css";
 import { Mark } from "@/components/brand/Mark";
 import { MetalFaz } from "@/components/brand/MetalRig";
 
@@ -20,10 +20,10 @@ export default function NotFound() {
   return (
     <main id="main" className="flex min-h-[100svh] flex-col p-2 md:p-3">
       <section className="inundado flex flex-1 flex-col items-center justify-center overflow-hidden rounded-2xl px-6 py-20 text-center md:rounded-[2rem]">
-        <Link href="/" className="mb-10 inline-flex items-center gap-2 text-papel" aria-label="Visual Solution, inicio">
+        <a href="/" className="mb-10 inline-flex items-center gap-2 text-papel" aria-label="Visual Solution, inicio">
           <Mark className="block h-auto w-[30px]" />
           <span className="text-sm font-medium">Visual Solution</span>
-        </Link>
+        </a>
 
         <p className="nf-numero" aria-hidden="true">
           404
@@ -34,15 +34,15 @@ export default function NotFound() {
         </p>
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <Link className="btn btn-metal" href="/">
+          <a className="btn btn-metal" href="/">
             <MetalFaz />
             <i className="diamond" aria-hidden="true" />
             Volver al inicio
-          </Link>
-          <Link className="btn btn-metal es-suave" href="/#trabajos">
+          </a>
+          <a className="btn btn-metal es-suave" href="/#trabajos">
             <MetalFaz />
             Ver trabajos
-          </Link>
+          </a>
         </div>
       </section>
     </main>
