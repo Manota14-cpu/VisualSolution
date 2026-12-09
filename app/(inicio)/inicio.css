@@ -223,6 +223,11 @@ html[data-barra="oscuro"] .barra { color: #ECEBE6; }
 .im img { object-fit: cover; transition: filter .6s, transform .9s var(--ease); }
 .im img.bn { filter: grayscale(1) contrast(1.08); }
 a.ph:hover img { filter: none; transform: scale(1.03); }
+/* la pieza 3D: un estudio crema con luz cenital, el logo flota adentro */
+.im.es-3d { background: radial-gradient(90% 80% at 50% 30%, #fdfcf9 0%, #ece8df 70%, #e2ddd2 100%); border-radius: 6px; }
+.logo3d { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s var(--ease); }
+.logo3d.listo { opacity: 1; }
+.logo3d canvas { display: block; width: 100% !important; height: 100% !important; }
 .cita { position: absolute; font-family: var(--f-d); font-weight: 300; font-size: max(15px, calc(23 * var(--u))); line-height: 1.28; letter-spacing: -.02em; }
 .firma-cita { position: absolute; left: calc(562 * var(--u)); top: calc(244 * var(--u)); width: calc(52 * var(--u)); color: var(--azul); }
 

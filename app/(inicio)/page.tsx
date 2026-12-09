@@ -14,6 +14,7 @@ import { Motor } from "@/components/inicio/Motor";
 import { Menu } from "@/components/inicio/Menu";
 import { Consulta } from "@/components/inicio/Consulta";
 import { Reels } from "@/components/inicio/Reels";
+import { Logo3D } from "@/components/inicio/Logo3D";
 import { capabilities, faqs, legal, services, site, steps, whatsappUrl, works } from "@/lib/content";
 
 /* ============================================================
@@ -83,11 +84,11 @@ const manifiesto: [string, boolean?][] = [
 /* El collage, en unidades de un lienzo de 1440 de ancho: en pantalla
    grande cada pieza cae donde la puso el diseño, y sp es cuánto se
    adelanta o se atrasa con el scroll. */
-type Pieza = { src: string; cap: string; x: number; y: number; w: number; h: number; sp: number; bn?: boolean; href?: string; pos?: string };
+type Pieza = { src?: string; tresd?: boolean; cap: string; x: number; y: number; w: number; h: number; sp: number; bn?: boolean; href?: string; pos?: string };
 const collage: Pieza[] = [
   { src: foto.pack, cap: "Pack Distribuidora, 2026", x: 16, y: 140, w: 250, h: 300, sp: 0.08, bn: true, href: "/trabajos/pack-distribuidora" },
   { src: foto.planeta, cap: "Recuperar el planeta, 2026", x: 1180, y: 60, w: 244, h: 190, sp: -0.06, bn: true, href: "/trabajos/recuperar-el-planeta" },
-  { src: foto.neweb, cap: "NEWEB, 2026", x: 560, y: 330, w: 600, h: 380, sp: 0.03, href: "/trabajos/neweb" },
+  { tresd: true, cap: "Símbolo VS · 3D en vivo", x: 560, y: 330, w: 600, h: 380, sp: 0.03 },
   { src: foto.app, cap: "App Visual, 2026", x: 1210, y: 500, w: 190, h: 190, sp: -0.1, bn: true, href: "/trabajos/app-visual", pos: "50% 52%" },
   { src: escena.estudio, cap: "El estudio, 2026", x: 144, y: 560, w: 270, h: 200, sp: 0.12, bn: true },
   { src: escena.interfaz, cap: "Detalle de interfaz", x: 60, y: 880, w: 230, h: 290, sp: -0.04, bn: true, pos: "50% 45%" },
@@ -285,16 +286,22 @@ export default function Inicio() {
               const fig = (
                 <>
                   <span className="mono pie">{p.cap}</span>
-                  <span className="im">
-                    <Image
-                      src={p.src}
-                      alt=""
-                      fill
-                      sizes={`${Math.round((p.w / 1440) * 100)}vw`}
-                      style={{ objectPosition: p.pos ?? "50% 0%" }}
-                      className={p.bn ? "bn" : undefined}
-                    />
-                  </span>
+                  {p.tresd ? (
+                    <span className="im es-3d">
+                      <Logo3D className="logo3d" />
+                    </span>
+                  ) : (
+                    <span className="im">
+                      <Image
+                        src={p.src!}
+                        alt=""
+                        fill
+                        sizes={`${Math.round((p.w / 1440) * 100)}vw`}
+                        style={{ objectPosition: p.pos ?? "50% 0%" }}
+                        className={p.bn ? "bn" : undefined}
+                      />
+                    </span>
+                  )}
                 </>
               );
               const style = { left: u(p.x), top: u(p.y), width: u(p.w), ["--h" as string]: u(p.h) } as React.CSSProperties;
