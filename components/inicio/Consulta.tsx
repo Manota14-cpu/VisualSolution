@@ -12,22 +12,26 @@ import { heroServices, site, whatsappUrl } from "@/lib/content";
    ============================================================ */
 
 type Campos = { nombre: string; email: string; mensaje: string };
-type Errores = Partial<Record<keyof Campos | "servicios", string>>;
+type Errores = Partial<Record<keyof Campos | "servicios" | "acepta", string>>;
 
 const vacio: Campos = { nombre: "", email: "", mensaje: "" };
 
-function validar(v: Campos, elegidos: string[]): Errores {
+function validar(v: Campos, elegidos: string[], acepta: boolean): Errores {
   const e: Errores = {};
   if (!elegidos.length) e.servicios = "Elegí al menos una opción.";
   if (v.nombre.trim().length < 2) e.nombre = "Escribí tu nombre.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())) e.email = "Revisá el correo, parece incompleto.";
   if (v.mensaje.trim().length < 12) e.mensaje = "Contanos un poco más, con una línea alcanza.";
+  /* Ley 25.326, art. 5: el consentimiento tiene que ser expreso. Sin
+     marcar la casilla no se arma el mensaje. */
+  if (!acepta) e.acepta = "Para enviar, marcá que leíste y aceptás la política de privacidad.";
   return e;
 }
 
 export function Consulta() {
   const [valores, setValores] = useState<Campos>(vacio);
   const [elegidos, setElegidos] = useState<string[]>([]);
+  const [acepta, setAcepta] = useState(false);
   const [errores, setErrores] = useState<Errores>({});
   const [listo, setListo] = useState<string | null>(null);
 
@@ -43,7 +47,7 @@ export function Consulta() {
 
   function enviar(e: FormEvent) {
     e.preventDefault();
-    const hallados = validar(valores, elegidos);
+    const hallados = validar(valores, elegidos, acepta);
     setErrores(hallados);
     if (Object.keys(hallados).length) return;
 
@@ -77,6 +81,7 @@ export function Consulta() {
           onClick={() => {
             setValores(vacio);
             setElegidos([]);
+            setAcepta(false);
             setListo(null);
           }}
         >
@@ -121,6 +126,27 @@ export function Consulta() {
         <textarea name="mensaje" rows={4} value={valores.mensaje} onChange={set("mensaje")} aria-invalid={!!errores.mensaje} placeholder="Qué hace tu negocio, qué tenés hoy y para cuándo lo necesitás." />
         {errores.mensaje && <span className="error">{errores.mensaje}</span>}
       </label>
+
+      <p className="consulta-datos">
+        <strong>Tus datos.</strong> {site.name} los usa sólo para responder esta consulta y armar la propuesta. El sitio no
+        los guarda: se abre WhatsApp (un servicio de Meta) con tu mensaje escrito y nos llega recién cuando lo enviás. Podés
+        pedir acceso, corrección o eliminación escribiendo a <a href={`mailto:${site.email}`}>{site.email}</a>. Más detalles en
+        la <a href="/privacidad">política de privacidad</a>.
+      </p>
+      <label className={`consulta-acepta ${errores.acepta ? "con-error" : ""}`}>
+        <input
+          type="checkbox"
+          name="acepta"
+          checked={acepta}
+          aria-invalid={!!errores.acepta}
+          onChange={(e) => {
+            setAcepta(e.target.checked);
+            if (errores.acepta) setErrores((x) => ({ ...x, acepta: undefined }));
+          }}
+        />
+        <span>Leí la política de privacidad y acepto que {site.name} use estos datos para responder mi consulta.</span>
+      </label>
+      {errores.acepta && <p className="error">{errores.acepta}</p>}
 
       <div className="consulta-pie">
         <p className="mono">Se abre WhatsApp con tu consulta. Acá no guardamos nada.</p>

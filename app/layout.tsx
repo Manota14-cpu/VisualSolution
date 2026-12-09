@@ -58,6 +58,7 @@ export const metadata: Metadata = {
      nombrarla acá, Next la engancha sola. */
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
+  verification: site.googleVerification ? { google: site.googleVerification } : undefined,
   /* El ícono sale de la pieza del estudio: el VS azul sobre papel
      cuadriculado. Los tamaños chicos van recortados más cerca de la marca
      para que a 32px no sea casi todo fondo; el de 180 es la pieza entera. */
@@ -87,6 +88,11 @@ const datosDelEstudio = {
   sameAs: [site.instagram.url, site.tiktok, site.youtube],
   copyrightHolder: { "@type": "Organization", name: legal.holder, url: siteUrl },
   copyrightYear: legal.year,
+  /* Los datos del titular sólo salen cuando están cargados en
+     lib/content: un buscador no puede recibir un CUIT vacío. */
+  ...(legal.titular ? { legalName: legal.titular } : {}),
+  ...(legal.cuit ? { taxID: legal.cuit } : {}),
+  ...(legal.domicilio ? { address: legal.domicilio } : {}),
   areaServed: "AR",
   knowsLanguage: "es",
   hasOfferCatalog: {

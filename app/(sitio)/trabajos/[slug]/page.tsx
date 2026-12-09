@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CaseStudy } from "@/components/site/CaseStudy";
+import { CaseNav, CaseStudy } from "@/components/site/CaseStudy";
 import { Mark } from "@/components/brand/Mark";
 import { works, site } from "@/lib/content";
 
@@ -61,10 +61,11 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
           </a>
           <a className="inline-flex items-center gap-2" href="/" aria-label={`${site.name}, inicio`}>
             <Mark className="block h-auto w-[22px]" />
-            <span className="text-sm font-medium text-azul">
+            <span className="hidden text-sm font-medium text-azul sm:inline">
               Visual <span className="text-azul/80">Solution</span>
             </span>
           </a>
+          <CaseNav work={work} />
         </div>
       </div>
 

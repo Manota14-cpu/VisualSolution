@@ -471,6 +471,11 @@ a.ph:hover img { filter: none; transform: scale(1.03); }
 .consulta input:focus, .consulta textarea:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 3px rgba(47, 75, 255, .15); }
 .con-error input, .con-error textarea { border-color: #C62828; }
 .error { color: #C62828; font-size: 12px; margin-top: 6px; }
+.consulta-datos { margin-top: 22px; font-size: 13px; line-height: 1.55; color: rgba(14, 15, 19, .7); }
+.consulta-datos a, .consulta-acepta a { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
+.consulta label.consulta-acepta { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; font-size: 13px; line-height: 1.5; cursor: pointer; }
+.consulta .consulta-acepta input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; padding: 0; accent-color: var(--azul); }
+.consulta-acepta.con-error input { outline: 2px solid #C62828; outline-offset: 2px; }
 .consulta-pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; }
 .consulta-pie .mono { opacity: .55; font-size: 10px; }
 .consulta-lista { display: grid; gap: 14px; justify-items: start; }
@@ -497,6 +502,8 @@ a.ph:hover img { filter: none; transform: scale(1.03); }
 .pie-mq { display: flex; gap: 70px; width: max-content; }
 .pie-mq span { font-family: var(--f-d); font-weight: 300; font-size: 22px; text-transform: uppercase; letter-spacing: -.02em; white-space: nowrap; }
 .pie-boton { position: absolute !important; z-index: 3; bottom: 0; left: 50%; transform: translateX(-50%); border-radius: 6px 6px 0 0; }
+.pie-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.pie-legal nav { display: flex; gap: 16px; }
 .pie-legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 4px 18px; color: #fff; font-size: 12px; font-weight: 600; }
 
 /* ------------------------------------------------------------ whatsapp */

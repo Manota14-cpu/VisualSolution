@@ -15,7 +15,7 @@ import { Menu } from "@/components/inicio/Menu";
 import { Consulta } from "@/components/inicio/Consulta";
 import { Reels } from "@/components/inicio/Reels";
 import { Logo3D } from "@/components/inicio/Logo3D";
-import { capabilities, faqs, legal, services, site, steps, whatsappUrl, works } from "@/lib/content";
+import { capabilities, faqs, legal, paginasLegales, services, site, steps, whatsappUrl, works } from "@/lib/content";
 
 /* ============================================================
    EL INICIO — dirección "Paddock"
@@ -618,6 +618,11 @@ export default function Inicio() {
         </div>
         <div className="pie-legal">
           <p>© {legal.year} {legal.holder}. {legal.rights}</p>
+          <nav aria-label="Legales">
+            {paginasLegales.map((l) => (
+              <a key={l.href} href={l.href}>{l.label}</a>
+            ))}
+          </nav>
           <p>{legal.credit}</p>
         </div>
       </footer>
