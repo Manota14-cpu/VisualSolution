@@ -312,7 +312,7 @@ export const works: Work[] = [
     kind: "E-commerce / Catálogo web",
     year: "2026",
     category: "ecommerce",
-    url: "https://packdistribuidoraar.vercel.app",
+    url: "https://www.packdistribuidora.com",
     /* Captura: public/trabajos/pack-distribuidora.webp */
     preview: "/trabajos/pack-distribuidora.webp",
     alt: "Portada del sitio de Pack Distribuidora, catálogo de productos descartables",
