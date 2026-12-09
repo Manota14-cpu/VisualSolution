@@ -368,17 +368,18 @@ function arrancar(
     gsap.fromTo("#barrido", { clipPath: "inset(-20% 100% -20% 0)" }, { clipPath: "inset(-20% -5% -20% 0)", ease: "none", scrollTrigger: { trigger: "#stack", start: "top 80%", end: "top 25%", scrub: 0.6 } });
     gsap.from(".logos li", { y: 30, opacity: 0, stagger: 0.05, duration: 0.9, ease: "expo.out", scrollTrigger: { trigger: ".logos", start: "top 92%", once: true } });
 
-    /* redes: el mazo se abre en abanico */
+    /* redes: el mazo de reels se abre en abanico */
     const cartas = $$("#abanico .fc");
     const n = cartas.length;
-    cartas.forEach((c, i) => (c.style.zIndex = String(10 - Math.round(Math.abs(i - (n - 1) / 2) * 2))));
+    /* cada carta tapa el borde derecho de la anterior: los títulos, a la izquierda, quedan a la vista */
+    cartas.forEach((c, i) => (c.style.zIndex = String(i + 1)));
     const abrir = (p: number) =>
       cartas.forEach((c, i) => {
         const k = (i - (n - 1) / 2) / ((n - 1) / 2);
         const e = easeOut(clamp(p * 1.25));
-        const rot = lerp(k * 2.5, k * 22, e);
-        const x = lerp(k * 3, k * (phone ? 26 : 19), e);
-        const y = lerp(0, k * k * 5, e);
+        const rot = lerp(k * 2, k * 13, e);
+        const x = lerp(k * 3, k * (phone ? 25 : 23), e);
+        const y = lerp(0, k * k * 4, e);
         c.style.transform = `translate3d(${x}vw, ${y}vh, 0) rotate(${rot}deg)`;
       });
     abrir(0);

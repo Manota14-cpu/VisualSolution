@@ -320,11 +320,60 @@ a.ph:hover img { filter: none; transform: scale(1.03); }
 .redes { padding: 110px 16px 130px; text-align: center; overflow: hidden; }
 .icono-caja { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1.2px solid currentColor; border-radius: 6px; margin-bottom: 18px; }
 .icono-caja svg { width: 13px; height: 13px; }
-.redes h2 > span { display: block; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.02; }
-.abanico { position: relative; width: 220px; height: 330px; margin: 70px auto 80px; }
-.fc { position: absolute; inset: 0; overflow: hidden; border-radius: 18px; box-shadow: 0 24px 50px rgba(14, 15, 19, .2); will-change: transform; background: #ddd; }
-.fc img { object-fit: cover; }
-.fc:nth-child(1) img, .fc:nth-child(2) img, .fc:nth-child(4) img { filter: grayscale(1); }
+.icono-caja svg path { fill: currentColor; }
+.redes h2 > span { display: block; font-size: clamp(34px, 4.6vw, 68px); line-height: 1; }
+.redes-bajada { max-width: 34ch; margin: 18px auto 0; font-size: 16px; line-height: 1.45; font-weight: 500; opacity: .72; }
+
+/* el mazo de reels */
+.abanico { position: relative; width: 236px; aspect-ratio: 9 / 16; margin: 80px auto 90px; }
+.fc {
+  position: absolute; inset: 0; padding: 0; border: 0; cursor: pointer; overflow: hidden; border-radius: 18px;
+  background: #16171c; color: #fff; text-align: left; will-change: transform;
+  box-shadow: 0 28px 60px rgba(14, 15, 19, .24), 0 0 0 1px rgba(14, 15, 19, .06);
+  transition: scale .5s var(--ease), box-shadow .5s var(--ease);
+}
+.fc video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fc::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(8, 9, 14, .35) 0%, transparent 22%, transparent 55%, rgba(8, 9, 14, .82) 100%); }
+.fc-dur { position: absolute; z-index: 1; top: 12px; left: 12px; padding: 5px 7px; border-radius: 4px; background: rgba(8, 9, 14, .55); font-size: 9.5px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.fc-play {
+  position: absolute; z-index: 1; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--azul); transition: transform .5s var(--ease);
+}
+.fc-play svg { width: 10px; height: 12px; margin-left: 2px; fill: #fff; }
+.fc-pie { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 14px; display: grid; gap: 6px; }
+.fc-pie em { font-style: normal; font-size: 9.5px; color: #AEB9FF; }
+.fc-pie b { font-family: var(--f-d); font-weight: 600; font-size: 15px; line-height: 1.12; letter-spacing: -.03em; text-transform: uppercase; }
+.fc:hover, .fc:focus-visible { scale: 1.045; z-index: 20 !important; box-shadow: 0 36px 70px rgba(14, 15, 19, .32), 0 0 0 1px rgba(47, 75, 255, .5); }
+.fc:hover .fc-play { transform: scale(1.12); }
+.fc:focus-visible { outline: 2px solid var(--azul); outline-offset: 4px; }
+
+/* el reproductor */
+.reel-dialogo {
+  position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: rgba(10, 11, 15, .9); color: #ECEBE6; overscroll-behavior: contain;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.reel-dialogo[open] { display: grid; place-items: center; animation: reel-entra .45s var(--ease); }
+.reel-dialogo::backdrop { background: transparent; }
+@keyframes reel-entra { from { opacity: 0; } }
+.reel-caja { position: relative; display: grid; grid-template-columns: auto 260px; gap: 32px; align-items: end; animation: reel-sube .6s var(--ease); }
+@keyframes reel-sube { from { transform: translateY(30px) scale(.97); opacity: 0; } }
+.reel-video { height: min(86svh, 820px); width: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #000; object-fit: cover; }
+.reel-info { display: grid; gap: 14px; padding-bottom: 8px; }
+.reel-info .mono { color: #9EA2AD; font-size: 10px; }
+.reel-info h3 { font-family: var(--f-d); font-weight: 700; font-size: 26px; line-height: 1.05; letter-spacing: -.045em; text-transform: uppercase; }
+.reel-info a { font-family: var(--f-m); font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #8C9BFF; }
+.reel-info a:hover { color: #fff; }
+.reel-boton {
+  position: absolute; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 6px; cursor: pointer;
+  border: 1.2px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .04); color: #fff; transition: background .25s, border-color .25s;
+}
+.reel-boton:hover { background: var(--azul); border-color: var(--azul); }
+.reel-boton svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.reel-cerrar { top: 0; right: 0; }
+.reel-ant { top: 50%; left: -76px; margin-top: -23px; }
+.reel-sig { top: 50%; right: 216px; margin-top: -23px; }
+
 .redes .cita-c { margin: 0 auto; }
 .redes-links { display: flex; justify-content: center; gap: 26px; margin-top: 14px; font-family: var(--f-m); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
 .redes-links a:hover, .contacto dd a:hover { color: var(--azul); }
@@ -468,6 +517,21 @@ a.ph:hover img { filter: none; transform: scale(1.03); }
   .pie-marquesina { position: relative; bottom: auto; width: calc(100% + 36px); margin: 36px -18px 0; order: 9; }
   .pie-boton { position: relative !important; order: 11; left: auto; transform: none; margin-top: -50px; }
   .pie-legal { flex-direction: column; }
+
+  .abanico { width: 156px; margin: 60px auto 70px; }
+  .fc { border-radius: 14px; }
+  .fc-pie { left: 10px; right: 10px; bottom: 10px; }
+  .fc-pie b { font-size: 11.5px; }
+  .fc-play { width: 28px; height: 28px; }
+  .fc-dur { display: none; }
+  .reel-caja { grid-template-columns: 1fr; gap: 14px; justify-items: center; padding: 0 12px; }
+  .reel-video { height: min(74svh, 640px); }
+  .reel-info { justify-items: center; text-align: center; padding: 0 56px; gap: 8px; }
+  .reel-info h3 { font-size: 18px; }
+  .reel-cerrar { top: -58px; right: 12px; }
+  .reel-ant, .reel-sig { top: auto; bottom: 0; margin: 0; width: 40px; height: 40px; }
+  .reel-ant { left: 12px; }
+  .reel-sig { right: 12px; }
 }
 
 /* ------------------------------------------------------------ movimiento reducido */

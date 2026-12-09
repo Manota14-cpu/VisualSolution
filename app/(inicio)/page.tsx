@@ -13,6 +13,7 @@ import { Circuito, Firma, Marca, Trazado } from "@/components/inicio/Trazos";
 import { Motor } from "@/components/inicio/Motor";
 import { Menu } from "@/components/inicio/Menu";
 import { Consulta } from "@/components/inicio/Consulta";
+import { Reels } from "@/components/inicio/Reels";
 import { capabilities, faqs, legal, services, site, steps, whatsappUrl, works } from "@/lib/content";
 
 /* ============================================================
@@ -454,18 +455,15 @@ export default function Inicio() {
 
         {/* ---------------------------------------------------- redes */}
         <section id="redes" className="redes" data-tema="claro" data-suelo="#EFEBE3">
-          <span className="icono-caja" aria-hidden="true"><Flecha /></span>
-          <h2>
-            <span className="fuerte">Lo último</span>
-            <span className="fina">en nuestras redes</span>
+          <span className="icono-caja" aria-hidden="true">
+            <svg viewBox="0 0 12 14"><path d="M1 1.2v11.6L11 7z" fill="currentColor" /></svg>
+          </span>
+          <h2 className="tw">
+            <span className="fuerte">Mirá estos</span>
+            <span className="fina">reels</span>
           </h2>
-          <div className="abanico" id="abanico">
-            {[foto.pack, foto.planeta, foto.estudio, foto.neweb, foto.app].map((src, i) => (
-              <a key={i} className="fc" href={site.instagram.url} target="_blank" rel="noopener noreferrer" aria-label="Ver en Instagram">
-                <Image src={src} alt="" fill sizes="220px" />
-              </a>
-            ))}
-          </div>
+          <p className="redes-bajada">Ideas contadas en segundos. Tocá uno para verlo con sonido.</p>
+          <Reels instagram={site.instagram.url} />
           <p className="cita-c">Seguí el día a día del estudio</p>
           <ul className="redes-links">
             <li><a href={site.instagram.url} target="_blank" rel="noopener noreferrer">Instagram</a></li>
