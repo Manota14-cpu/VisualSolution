@@ -325,7 +325,16 @@ export default function Inicio() {
         {/* ---------------------------------------------------- foto a sangre */}
         <section id="nubes" className="nubes" data-tema="oscuro" data-suelo="#0E0F13">
           <div className="nubes-img">
-            <Image src={foto.estudio} alt="Una persona trabaja con su computadora en una terraza por encima de las nubes" fill sizes="100vw" />
+            <video
+              id="nubesVideo"
+              src="/video/nubes.mp4"
+              poster="/video/nubes.webp"
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-label="Un camarógrafo filma desde una terraza por encima de las nubes"
+            />
           </div>
           <p className="nubes-txt">
             <span className="fuerte">Trabajamos</span>

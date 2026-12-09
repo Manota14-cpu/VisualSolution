@@ -243,8 +243,8 @@ a.ph:hover img { filter: none; transform: scale(1.03); }
 /* ------------------------------------------------------------ nubes */
 .nubes { position: relative; z-index: 2; height: 110svh; min-height: 640px; overflow: hidden; background: var(--noche); color: #fff; }
 .nubes-img { position: absolute; inset: 0; }
-.nubes-img img { object-fit: cover; }
-.nubes::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(5, 10, 30, .55)); }
+.nubes-img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.nubes::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 55% at 12% 92%, rgba(5, 10, 30, .5), transparent 70%), linear-gradient(180deg, transparent 45%, rgba(5, 10, 30, .55)); }
 .nubes-txt { position: absolute; z-index: 1; left: 48px; bottom: 9%; display: grid; gap: 4px; }
 .nubes-txt .fuerte { font-size: clamp(40px, 5.2vw, 76px); line-height: 1; }
 .nubes-txt .fina { color: #fff; font-size: clamp(26px, 3.6vw, 54px); }
@@ -488,6 +488,7 @@ a.ph:hover img { filter: none; transform: scale(1.03); }
   .col-izq { justify-items: start; text-align: left; }
 
   .nubes-txt { left: 18px; right: 18px; }
+  .nubes-img video { object-position: 68% 50%; }
 
   .archivo { padding: 110px 16px 100px; }
   .archivo-cab { grid-template-columns: 1fr; }

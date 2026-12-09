@@ -337,7 +337,14 @@ function arrancar(
       addEventListener("pointermove", onMove, { passive: true });
       limpiar.push(() => removeEventListener("pointermove", onMove));
     }
-    gsap.fromTo(".nubes-img img", { yPercent: -8, scale: 1.12 }, { yPercent: 8, scale: 1, ease: "none", scrollTrigger: { trigger: "#nubes", start: "top bottom", end: "bottom top", scrub: true } });
+    /* el video de las nubes sólo corre mientras se ve */
+    const nubesVideo = document.getElementById("nubesVideo") as HTMLVideoElement | null;
+    if (nubesVideo) {
+      const io = new IntersectionObserver(([e]) => (e.isIntersecting ? nubesVideo.play().catch(() => {}) : nubesVideo.pause()), { rootMargin: "200px 0px" });
+      io.observe(nubesVideo);
+      limpiar.push(() => io.disconnect());
+    }
+    gsap.fromTo(".nubes-img video", { yPercent: -8, scale: 1.12 }, { yPercent: 8, scale: 1, ease: "none", scrollTrigger: { trigger: "#nubes", start: "top bottom", end: "bottom top", scrub: true } });
     gsap.from(".nubes-txt > span", { y: 50, opacity: 0, stagger: 0.12, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#nubes", start: "top 40%", once: true } });
 
     /* archivo: las tarjetas suben */
