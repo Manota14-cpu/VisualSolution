@@ -43,7 +43,11 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: clip; }
 
-.vsd { position: relative; isolation: isolate; overflow-x: clip; }
+/* overflow: clip en los dos ejes: #topo se desplaza con el scroll (parallax)
+   y, sin recorte vertical, estiraba la página ~1.800px por debajo del pie.
+   clip (no hidden) no crea contenedor de scroll: lo fijo y lo sticky siguen
+   funcionando. */
+.vsd { position: relative; isolation: isolate; overflow: clip; }
 
 /* ------------------------------------------------------------ las voces */
 .fuerte { font-family: var(--f-d); font-weight: 700; text-transform: uppercase; letter-spacing: -.045em; }
